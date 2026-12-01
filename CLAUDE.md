@@ -111,7 +111,7 @@ connections:
 
 ### Around the format
 
-- **Authoring:** a person describes their wiring to any chat agent, which writes the file from the documented format. No custom agent needed. The published docs must therefore list the cable types, device types and their end names, give the jack-naming rule and include example files; a schema or validator comes later.
+- **Authoring:** a person describes their wiring to any chat agent, which writes the file from the documented format. No custom agent needed. The published docs must therefore list the cable types, device types and their end names, give the jack-naming rule and include example files; a schema or validator comes later. The first draft of these docs is `docs/agent-brief.md`; keep it in step with this file.
 - **Views are generated, one way:** source file → normaliser → nets → one emitter per view (table, Mermaid, Graphviz, Pd, Max for Live). Edits made in a generated view are lost on regeneration; storing layout or importing back are later options. Emitters turn device keys into identifiers without spaces; the spec must state that rule and what happens when two keys collide.
 - **Linking to outside data:** a program that links devices to outside data (manuals, a product database) should key on `model` (or brand + model), not the device key. Two units of one model have different keys but share the same outside data, so matching on keys would report both as missing. Devices with no `model` have no such link. The link is by name only, so renaming either side breaks it silently unless the program checks.
 - **Licence:** MIT. Hosting: private GitHub repo for now.
