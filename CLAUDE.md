@@ -116,17 +116,33 @@ connections:
 - **Linking to outside data:** a program that links devices to outside data (manuals, a product database) should key on `model` (or brand + model), not the device key. Two units of one model have different keys but share the same outside data, so matching on keys would report both as missing. Devices with no `model` have no such link. The link is by name only, so renaming either side breaks it silently unless the program checks.
 - **Licence:** MIT. Hosting: private GitHub repo for now.
 
+## Findings from the first real file (Dec 2, 2026)
+
+A first file was written from dictation: 9 devices and 28 cables (a MIDI chain, drum machine outputs, a half-normalled patchbay, a mixer and its effects loop). There is no validator yet, so it was checked by hand: it parses, every end names a declared device, and no jack is used twice. What it showed:
+
+- **An inverted patchbay reverses point numbers as well as rows.** Turning a rack unit over rotates it 180°, so the maker's point 1 ends up on the right: on a 24-point row, the nth point from the left is point 25 − n. `mounted: "inverted"` covers this, but a dictating agent has to convert every point the person names, and a slip is silent. Check one point against the panel before converting the rest.
+- **People relabel.** Here the owner's labels covered the printed ones, so the file names jacks by labels nobody can see. These labels are a plain reversal, which `mounted` explains; a relabelling that isn't would need its own field.
+- **Some jacks have no printed label** (common on pedals). Proposed convention: `IN` and `OUT`, with a comment saying so. The agent brief should state it, or each agent will invent names.
+- **Adapters don't show.** A 1/8" TRS MIDI jack used through a DIN adapter is recorded as the jack, with the adapter in a comment. That's enough for an adapter supplied with the device; a generic TRS-to-DIN adapter raises the type A/B question (see hard cases).
+- **Cable colour** helps trace cables in the rack but has no field, so it went into comments, which no tool reads.
+- **Snakes are real now:** TRS snakes between the patchbay and DI boxes. Until a `snake` type exists, each channel is a `simple` entry, which loses the fact that they are one cable.
+- **Device settings decide what the wiring means.** A drum machine's effect send carries one drum alone because of its per-sound send levels; a MIDI router's routing lives in its software. The file says what feeds which jack, not what travels on it, as "No signal type on connections" predicted. Such settings went into comments for now.
+- **Placeholders.** Unknown printed numbers were first written with a visible `?` (`REAR TOP ? 6`) rather than a best guess, so a wrong guess couldn't pass as checked. A validator should reject `?` in a jack name.
+
 ## Open decisions
 
 - **Permanent wiring vs per-session patches.** The patchbay is where the line runs: rear cables are permanent, front patch cords are per session. Undecided whether v1 covers patch cords at all, and if so, whether they go in the same file.
 - **Patchbay details.** The vocabulary of normalling modes (full, half, thru), which row is the source, and how per-point settings are expressed. To be checked against real units.
 - **Slug rule** for emitters, including collisions.
+- **A writer tool.** Agreed in principle: a small MCP server, separate from studio-agent (which stays read-only), with edit operations such as `add_connection`, `remove_connection` and `add_device`. Every write is checked by the normaliser, and nothing is overwritten silently. Its home is open: inside patchlist or a separate project. Build it only once real files have settled the format; the file above is the first.
+- **Connection attributes.** Whether a connection gets an optional `color` (or free `label`) field, for tracing cables.
+- **Device settings.** Where settings that decide what a cable carries should live, if anywhere: a notes field on the device, or a separate file.
 
 Later: the device library (each model's jacks, their order, roles and signal kinds; ModularGrid is a precedent) and the format of the cable-type and device-type libraries. Pd and Max output need the device library for port numbers.
 
 ## Hard cases still to test
 
-TRS MIDI type A vs B, jacks whose function depends on a setting, USB hubs, snakes with competing pinouts.
+TRS MIDI type A vs B, jacks whose function depends on a setting, USB hubs, snakes with competing pinouts, panels relabelled by their owner.
 
 ## Workflow
 
