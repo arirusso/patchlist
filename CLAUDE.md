@@ -1,6 +1,6 @@
 # patchlist
 
-A plain-text format for how a music studio's gear is cabled together, published as a draft and meant to become a standard. Design started Nov 23, 2026.
+A plain-text format for a music studio's hardware and cabling, published as a draft and meant to become a standard. Design started Nov 23, 2026.
 
 - `docs/spec.md` holds the design: settled decisions, findings from real files, open decisions. Record new decisions and findings there.
 - `docs/agent-brief.md` is the short version for chat agents writing a file. Keep it in step with the spec.
