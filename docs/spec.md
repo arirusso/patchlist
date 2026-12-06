@@ -37,7 +37,7 @@ connections:
 
 ### File shape
 
-- One YAML file is the source of truth, with explicit fields and no mini-language inside strings. Rejected: compact strings such as `BeatStep Pro: MIDI OUT -> SR-16: MIDI IN` (jack names contain `/` and `:`, so the string needs its own parser that YAML doesn't check), and Mermaid as the source (no formal grammar, no maintained parser).
+- A studio is described in one YAML file, its source of truth; the cable-type, device-type and device libraries (see Layers) are separate. The file has explicit fields and no mini-language inside strings. Rejected: compact strings such as `BeatStep Pro: MIDI OUT -> SR-16: MIDI IN` (jack names contain `/` and `:`, so the string needs its own parser that YAML doesn't check), and Mermaid as the source (no formal grammar, no maintained parser).
 - Two top-level keys: `devices` (a mapping) and `connections` (a list).
 - **Device keys, jack names, brands and models are strings.** YAML changes the type of some unquoted values. A YAML 1.2 loader such as `ruamel.yaml` fixes only the booleans:
 
